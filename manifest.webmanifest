@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Politique ETFPA 2026-2035",
+  "short_name": "ETFPA 26-35",
+  "description": "Politique de l'Enseignement Technique, de la Formation Professionnelle et de l'Apprentissage 2026-2035 (METFPA, Côte d'Ivoire). Développé par STRATEGEO.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f1ec",
+  "theme_color": "#1c1b18",
+  "categories": ["education", "government"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

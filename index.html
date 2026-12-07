@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ETFPA 26-35">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="ETFPA 26-35">
 <meta name="theme-color" content="#1c1b18">
 <meta name="description" content="Politique de l'Enseignement Technique, de la Formation Professionnelle et de l'Apprentissage 2026-2035 - METFPA, Cote d'Ivoire. Developpe par STRATEGEO.">
 <title>Politique ETFPA 2026-2035</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="vendor/chart.umd.js"></script>
 <style>
 /* Layout : app mobile-first, barre de navigation basse persistante, écran par onglet, cartes empilées */
 :root{
@@ -189,6 +196,46 @@ footer .v{display:block;margin-top:3px;opacity:.7;font-size:10px}
   .tab-hero h2{font-size:20px}
   .prod-cost{display:none}
 }
+
+/* PWA : installation et hors ligne */
+.install-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border-radius:8px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--surface);font:600 12.5px/1 var(--f-body);cursor:pointer}
+.install-btn svg{width:15px;height:15px}
+.install-btn:focus-visible,.theme-btn:focus-visible,.sheet button:focus-visible,.toast button:focus-visible,.inst-card button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.net{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+  padding:1px 6px;border-radius:999px;background:var(--orange-soft);color:var(--orange);vertical-align:1px;font-family:var(--f-body)}
+.inst-card{display:flex;gap:13px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:13px;
+  padding:13px 14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.inst-card img{width:46px;height:46px;border-radius:10px;flex:0 0 auto}
+.inst-card .tx{flex:1;min-width:0}
+.inst-card h3{margin:0 0 2px;font-size:14px;font-weight:700}
+.inst-card p{margin:0;font-size:12px;color:var(--ink-soft);line-height:1.4}
+.inst-card .acts{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.inst-card .go{border:none;background:var(--orange);color:#fff;font:600 12.5px/1 var(--f-body);padding:9px 12px;border-radius:8px;cursor:pointer}
+.inst-card .no{border:none;background:none;color:var(--ink-soft);font:500 11.5px/1 var(--f-body);cursor:pointer;padding:3px}
+.veil{position:fixed;inset:0;background:rgba(20,19,17,.45);z-index:80}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--surface);border-radius:18px 18px 0 0;
+  box-shadow:0 -10px 40px rgba(0,0,0,.25);max-height:86vh;overflow:auto;
+  padding:8px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.sheet-in{max-width:560px;margin:0 auto}
+.grab{width:38px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 14px}
+.sheet h3{font-family:var(--f-display);font-size:18px;margin:0 0 4px}
+.sheet .lede{font-size:12.5px;color:var(--ink-soft);margin:0 0 14px}
+.os{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px;background:var(--surface-2)}
+.os.here{border-color:var(--orange);background:var(--surface)}
+.os h4{margin:0 0 7px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.os .tag{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--orange)}
+.os ol{margin:0;padding-left:18px}
+.os li{font-size:12.5px;color:var(--ink-soft);margin-bottom:4px;line-height:1.45}
+.os li b{color:var(--ink);font-weight:600}
+.sheet .close{width:100%;margin-top:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  font:600 13px/1 var(--f-body);padding:12px;border-radius:10px;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:70;
+  background:var(--ink);color:var(--surface);border-radius:11px;padding:10px 12px 10px 14px;font-size:12.5px;
+  display:flex;align-items:center;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px)}
+.toast button{border:none;background:var(--orange);color:#fff;font:600 12px/1 var(--f-body);padding:8px 10px;border-radius:7px;cursor:pointer;flex:0 0 auto}
+@media (display-mode:standalone){.install-btn{display:none}}
+@media (max-width:380px){.install-btn .lbl{display:none}.install-btn{padding:0 9px}}
 </style>
 
 </head>
@@ -200,13 +247,22 @@ footer .v{display:block;margin-top:3px;opacity:.7;font-size:10px}
       <h1>Politique ETFPA 2026&ndash;2035</h1>
       <p id="head-sub">République de Côte d'Ivoire &middot; METFPA</p>
     </div>
-    <button class="theme-btn" id="themeBtn" aria-label="Changer le thème">◐</button>
+    <button class="install-btn" id="installBtn" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      <span class="lbl">Installer</span></button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Changer le thème">◐</button>
   </div>
 </header>
 
 <main>
   <!-- ========================== ACCUEIL ========================== -->
   <section class="screen" id="s-home">
+    <div class="inst-card" id="instCard">
+      <img src="icons/icon-192.png" alt="">
+      <div class="tx"><h3>Gardez la politique sous la main</h3>
+        <p>Installez l'application sur votre ordinateur ou votre téléphone. Elle fonctionne ensuite sans connexion.</p></div>
+      <div class="acts"><button class="go" id="instGo" type="button">Installer</button><button class="no" id="instNo" type="button">Plus tard</button></div>
+    </div>
     <div class="tab-hero hero-et" style="background:linear-gradient(135deg,#1c1b18,#3a3630)">
       <div class="eyebrow">Document de politique &middot; Version finale</div>
       <h2>Repenser et revaloriser l'enseignement technique</h2>
@@ -294,6 +350,7 @@ footer .v{display:block;margin-top:3px;opacity:.7;font-size:10px}
   <footer>
     Développé par <b>STRATEGEO</b>
     <span class="v">Application de restitution &middot; Politique ETFPA 2026&ndash;2035 &middot; METFPA</span>
+    <span class="v" id="offState">Version 1.1 &middot; consultable hors ligne une fois installée</span>
   </footer>
 </main>
 
@@ -321,16 +378,16 @@ footer .v{display:block;margin-top:3px;opacity:.7;font-size:10px}
 // ---------- DONNÉES (fidèles au document de politique) ----------
 var COLORS={et:'#e8731b',fp:'#15803d',ap:'#3a6ea5',tr:'#6a645a'};
 
-// Produits de l'Effet 1 (gouvernance) — répartis selon l'onglet le plus pertinent
+// Produits de l'Effet 1 (gouvernance), répartis selon l'onglet le plus pertinent
 var DATA={
   et:{
-    eyebrow:"Axe 3 — Qualité · Onglet 1/4",
+    eyebrow:"Axe 3 · Qualité · Onglet 1/4",
     title:"Enseignement technique",
     intro:"La formation initiale sous statut scolaire : filières, curricula, plateaux techniques et formation des formateurs. Le cœur qualitatif de l'offre, rattaché à l'Effet 3 de la politique.",
     budget:206569,
-    budgetLabel:"Effet 3 — Offre pertinente, qualitative et attractive",
+    budgetLabel:"Effet 3 · Offre pertinente, qualitative et attractive",
     kpis:[
-      {n:"206,6",c:"or",l:"Mds FCFA — amélioration de la qualité de l'offre"},
+      {n:"206,6",c:"or",l:"Mds FCFA, amélioration de la qualité de l'offre"},
       {n:"9",c:"or",l:"Produits dédiés à la qualité et aux curricula"},
       {n:"143",c:"or",l:"Mds FCFA pour la mise à niveau des plateaux techniques"},
       {n:"4",c:"or",l:"Pays de référence ciblés pour les partenariats"}
@@ -352,14 +409,14 @@ var DATA={
     blind:"Angle mort. Le produit « plateaux techniques » pèse à lui seul 143 Mds, soit 69 % de l'Effet 3. La maintenance (Produit 1.8) est budgétée à part, dans la gouvernance : sans elle, l'investissement matériel se dégrade en quelques années. Les deux doivent avancer ensemble."
   },
   fp:{
-    eyebrow:"Axe 2 — Accès · Onglet 2/4",
+    eyebrow:"Axe 2 · Accès · Onglet 2/4",
     title:"Formation professionnelle",
     intro:"L'extension et la diversification de l'offre : construire, réhabiliter, créer des filières dans les secteurs porteurs, maîtriser l'offre privée. Le plus gros poste budgétaire de toute la politique.",
     budget:1957470,
-    budgetLabel:"Volet accès & offre — produits 2.1 à 2.5",
+    budgetLabel:"Volet accès & offre · produits 2.1 à 2.5",
     kpis:[
-      {n:"2 634",c:"ve",l:"Mds FCFA — Effet 2 (accès), 90 % du budget total"},
-      {n:"1 024",c:"ve",l:"Mds FCFA — construction de nouvelles infrastructures"},
+      {n:"2 634",c:"ve",l:"Mds FCFA, Effet 2 (accès), 90 % du budget total"},
+      {n:"1 024",c:"ve",l:"Mds FCFA, construction de nouvelles infrastructures"},
       {n:"90 %",c:"ve",l:"Part actuelle du privé dans l'offre d'ETFP"},
       {n:"4",c:"ve",l:"Secteurs porteurs visés pour les nouvelles filières"}
     ],
@@ -376,15 +433,15 @@ var DATA={
     blind:"Angle mort. L'offre est aujourd'hui à 90 % privée et mal maîtrisée par le ministère ; or seuls 85 Mds (3 % de l'Effet 2) vont à l'appui et à la régulation du privé, contre 1 436 Mds de construction publique. La capacité à réguler le privé déterminera le rendement de l'investissement public."
   },
   ap:{
-    eyebrow:"Axe 2 — Accès · Onglet 3/4",
+    eyebrow:"Axe 2 · Accès · Onglet 3/4",
     title:"Apprentissage & inclusion",
     intro:"L'apprentissage, la formation qualifiante et l'offre adaptée aux jeunes déscolarisés, non scolarisés et aux personnes vulnérables. La réponse au stock de NEET et le 6ᵉ défi de la politique.",
     budget:676796,
-    budgetLabel:"Produits 2.6 à 2.8 — apprentissage & publics vulnérables",
+    budgetLabel:"Produits 2.6 à 2.8 · apprentissage & publics vulnérables",
     kpis:[
-      {n:"676,8",c:"bl",l:"Mds FCFA — apprentissage, professionnalisation, inclusion"},
-      {n:"517,6",c:"bl",l:"Mds FCFA — dispositif d'apprentissage à l'échelle nationale"},
-      {n:"CQM",c:"bl",l:"+ CQP & VAE — professionnalisation des métiers"},
+      {n:"676,8",c:"bl",l:"Mds FCFA, apprentissage, professionnalisation, inclusion"},
+      {n:"517,6",c:"bl",l:"Mds FCFA, dispositif d'apprentissage à l'échelle nationale"},
+      {n:"CQM",c:"bl",l:"+ CQP & VAE, professionnalisation des métiers"},
       {n:"E2C",c:"bl",l:"École de la 2ᵉ Chance déployée sur le territoire"}
     ],
     chart:{type:'doughnut',title:"Répartition du volet apprentissage (Mds FCFA)",
@@ -395,18 +452,18 @@ var DATA={
       {code:"P2.8",t:"Offre adaptée aux groupes vulnérables et spécifiques",cost:"89 600 M",items:["Formations pour publics vulnérables (carcéraux, enfants de la rue, en conflit avec la loi, handicap, femmes précaires)","Formations adaptées aux populations des zones à risque"]},
       {code:"P2.7",t:"Dispositif d'appui à la professionnalisation des métiers",cost:"69 628 M",items:["Encadrement de l'apprentissage traditionnel et informel (CQM)","Validation des Acquis de l'Expérience (VAE)"]}
     ],
-    blind:"Angle mort. Le document identifie un « important stock » de NEET et de publics vulnérables mais ne chiffre pas la population cible. Sans ciblage quantifié, le dimensionnement de l'E2C et des formations qualifiantes reste indicatif — un point à sécuriser dès les documents-programmes ACT et E2C."
+    blind:"Angle mort. Le document identifie un « important stock » de NEET et de publics vulnérables mais ne chiffre pas la population cible. Sans ciblage quantifié, le dimensionnement de l'E2C et des formations qualifiantes reste indicatif. Un point à sécuriser dès les documents-programmes ACT et E2C."
   },
   tr:{
-    eyebrow:"Axe 1 — Gouvernance · Onglet 4/4",
+    eyebrow:"Axe 1 · Gouvernance · Onglet 4/4",
     title:"Mesures transversales",
-    intro:"La gouvernance, le pilotage, le financement, la digitalisation, les RH, le genre et la décentralisation. Le socle qui conditionne la réussite de tout le reste — l'Effet 1 de la politique.",
+    intro:"La gouvernance, le pilotage, le financement, la digitalisation, les RH, le genre et la décentralisation. Le socle qui conditionne la réussite de tout le reste. C'est l'Effet 1 de la politique.",
     budget:96891,
-    budgetLabel:"Effet 1 — Gouvernance proactive & pilotage",
+    budgetLabel:"Effet 1 · Gouvernance proactive & pilotage",
     kpis:[
-      {n:"96,9",c:"rg",l:"Mds FCFA — réforme de la gouvernance et du pilotage"},
+      {n:"96,9",c:"rg",l:"Mds FCFA, réforme de la gouvernance et du pilotage"},
       {n:"10",c:"rg",l:"Produits transversaux (juridique, RH, digital, genre…)"},
-      {n:"40,4",c:"rg",l:"Mds FCFA — capacités opérationnelles et de pilotage"},
+      {n:"40,4",c:"rg",l:"Mds FCFA, capacités opérationnelles et de pilotage"},
       {n:"5",c:"rg",l:"Principes directeurs de mise en œuvre"}
     ],
     chart:{type:'bar',title:"Produits de gouvernance (Mds FCFA)",
@@ -424,7 +481,7 @@ var DATA={
       {code:"P1.2",t:"Cadre institutionnel renforcé",cost:"625 M",items:["Réforme des structures sous tutelle (FDFP, AGEFOP, IPNETP, CIDFOR…)","Nouveau cadre de gouvernance des établissements","Instances d'implication du privé (CPP, CNBP, C-PDC)"]},
       {code:"P1.10",t:"Décentralisation du service public d'ETFP effective",cost:"À évaluer",items:["Renforcer les directions régionales (planification, S&E, appui-conseil)","Territorialiser la politique d'ETFP"]}
     ],
-    blind:"Angle mort. La gouvernance ne pèse que 3,3 % du budget mais conditionne les 96,7 % restants. Deux produits structurants — décentralisation (P1.10) et activités extra-scolaires — sont « à évaluer » : le total de 2 937,7 Mds est donc un plancher, pas un plafond."
+    blind:"Angle mort. La gouvernance ne pèse que 3,3 % du budget mais conditionne les 96,7 % restants. Deux produits structurants, la décentralisation (P1.10) et les activités extra-scolaires, sont « à évaluer » : le total de 2 937,7 Mds est donc un plancher, pas un plafond."
   }
 };
 
@@ -562,6 +619,118 @@ try{var saved=localStorage.getItem('etfpa-theme');if(saved)document.documentElem
   var map={et:'s-et',fp:'s-fp',ap:'s-ap',tr:'s-tr',home:'s-home'};
   if(map[h]){var btn=document.querySelector('.nav-btn[data-s="'+map[h]+'"]');if(btn){show(map[h],btn);return;}}
   drawHome();
+})();
+</script>
+
+<div class="veil" id="veil" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
+  <div class="sheet-in">
+    <div class="grab"></div>
+    <h3 id="sheetT">Installer l'application</h3>
+    <p class="lede">Une fois installée, l'application s'ouvre depuis votre bureau ou votre écran d'accueil, comme une application classique, et reste consultable sans internet.</p>
+    <div class="os" data-os="ios"><h4>iPhone et iPad <span class="tag" hidden>Votre appareil</span></h4><ol>
+      <li>Ouvrez cette page dans <b>Safari</b>.</li>
+      <li>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li>
+      <li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li></ol></div>
+    <div class="os" data-os="android"><h4>Android <span class="tag" hidden>Votre appareil</span></h4><ol>
+      <li>Ouvrez cette page dans <b>Chrome</b>.</li>
+      <li>Touchez le menu <b>⋮</b> en haut à droite.</li>
+      <li>Choisissez <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>).</li></ol></div>
+    <div class="os" data-os="desktop"><h4>Ordinateur, Chrome ou Edge <span class="tag" hidden>Votre appareil</span></h4><ol>
+      <li>Cliquez sur l'icône d'installation à droite de la barre d'adresse (un écran avec une flèche).</li>
+      <li>À défaut : menu <b>⋮</b> ou <b>…</b>, puis <b>Installer Politique ETFPA</b> (dans Edge : <b>Applications</b>, puis <b>Installer ce site en tant qu'application</b>).</li>
+      <li>L'icône ETFPA apparaît sur le bureau et dans le menu Démarrer ou le Launchpad.</li></ol></div>
+    <div class="os" data-os="mac"><h4>Mac, Safari <span class="tag" hidden>Votre appareil</span></h4><ol>
+      <li>Menu <b>Fichier</b>, puis <b>Ajouter au Dock</b> (macOS Sonoma ou plus récent).</li></ol></div>
+    <div class="os" data-os="firefox"><h4>Firefox <span class="tag" hidden>Votre appareil</span></h4><ol>
+      <li>Firefox ordinateur ne sait pas installer les applications web. Ouvrez la page dans <b>Chrome</b> ou <b>Edge</b>.</li></ol></div>
+    <button class="close" id="sheetClose" type="button">Fermer</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden><span id="toastTx"></span><button id="toastBtn" type="button" hidden></button></div>
+
+<script>
+/* ---------- Application installable et hors ligne ---------- */
+(function(){
+  var deferred=null, ua=navigator.userAgent||'';
+  var isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/i.test(ua);
+  var isFirefox=/Firefox\//.test(ua)&&!isAndroid;
+  var isMacSafari=!isIOS&&/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome|Chromium|Edg\//.test(ua);
+  var os=isIOS?'ios':isAndroid?'android':isFirefox?'firefox':isMacSafari?'mac':'desktop';
+
+  var btn=document.getElementById('installBtn'), card=document.getElementById('instCard');
+  var sheet=document.getElementById('sheet'), veil=document.getElementById('veil');
+  var toast=document.getElementById('toast'), toastTx=document.getElementById('toastTx'), toastBtn=document.getElementById('toastBtn');
+  var lastFocus=null;
+
+  function dismissed(){try{return localStorage.getItem('etfpa-inst-no')==='1';}catch(e){return false;}}
+  if(isStandalone){btn.hidden=true;card.hidden=true;}
+  else if(dismissed()){card.hidden=true;}
+
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+  window.addEventListener('appinstalled',function(){deferred=null;btn.hidden=true;card.hidden=true;closeSheet();
+    showToast("Application installée. Retrouvez-la sur votre bureau ou votre écran d'accueil.");});
+
+  function openSheet(){
+    var first=sheet.querySelector('.os');
+    document.querySelectorAll('.os').forEach(function(el){
+      var here=el.dataset.os===os; el.classList.toggle('here',here); el.querySelector('.tag').hidden=!here;
+      if(here&&el!==first) first.parentNode.insertBefore(el, first);
+    });
+    lastFocus=document.activeElement; veil.hidden=false; sheet.hidden=false; sheet.scrollTop=0;
+    var t=document.getElementById('sheetT'); t.setAttribute('tabindex','-1'); t.focus({preventScroll:true});
+  }
+  function closeSheet(){if(sheet.hidden)return;sheet.hidden=true;veil.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+  function install(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
+    else openSheet();
+  }
+  btn.addEventListener('click',install);
+  document.getElementById('instGo').addEventListener('click',install);
+  document.getElementById('instNo').addEventListener('click',function(){card.hidden=true;try{localStorage.setItem('etfpa-inst-no','1');}catch(e){}});
+  document.getElementById('sheetClose').addEventListener('click',closeSheet);
+  veil.addEventListener('click',closeSheet);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+
+  var tTimer=null;
+  function showToast(msg,label,action){
+    toastTx.textContent=msg; toastBtn.hidden=!label;
+    if(label){toastBtn.textContent=label;toastBtn.onclick=action;}
+    toast.hidden=false; clearTimeout(tTimer);
+    if(!label) tTimer=setTimeout(function(){toast.hidden=true;},4500);
+  }
+
+  function net(){
+    var old=document.getElementById('netChip'); if(old) old.remove();
+    if(!navigator.onLine){var s=document.createElement('span');s.id='netChip';s.className='net';s.textContent='Hors ligne';
+      document.querySelector('.head-txt h1').appendChild(s);}
+  }
+  window.addEventListener('online',net); window.addEventListener('offline',net); net();
+
+  var OFF='Version 1.1 · contenu enregistré, consultable hors ligne';
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').then(function(reg){
+        var first=!navigator.serviceWorker.controller;
+        function watch(w){if(!w)return;w.addEventListener('statechange',function(){
+          if(w.state==='installed'){
+            if(navigator.serviceWorker.controller){
+              showToast('Nouvelle version disponible.','Mettre à jour',function(){w.postMessage('skip');});
+            }else if(first){
+              document.getElementById('offState').textContent=OFF;
+              showToast("Contenu enregistré : l'application fonctionne désormais hors ligne.");
+            }
+          }});}
+        if(reg.installing) watch(reg.installing);
+        reg.addEventListener('updatefound',function(){watch(reg.installing);});
+        if(!first) document.getElementById('offState').textContent=OFF;
+      }).catch(function(){});
+      var hadCtrl=!!navigator.serviceWorker.controller, reloading=false;
+      navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadCtrl||reloading)return;reloading=true;location.reload();});
+    });
+  }
 })();
 </script>
 </body>
