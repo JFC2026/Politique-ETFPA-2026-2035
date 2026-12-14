@@ -1,6 +1,6 @@
 /* Service worker : Politique ETFPA 2026-2035 (STRATEGEO)
    Changer VERSION à chaque mise à jour du contenu pour déclencher le rafraîchissement. */
-const VERSION = 'etfpa-v1.1.1';
+const VERSION = 'etfpa-v1.1.2';
 const ASSETS = [
   './',
   './index.html',
