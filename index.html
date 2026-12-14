@@ -273,7 +273,7 @@ footer .v{display:block;margin-top:3px;opacity:.7;font-size:10px}
     <div class="kpis">
       <div class="kpi"><div class="n or">2&nbsp;937,7</div><div class="l">Milliards FCFA à mobiliser sur 2026&ndash;2035</div></div>
       <div class="kpi"><div class="n ve">3</div><div class="l">Axes stratégiques &middot; 3 effets attendus</div></div>
-      <div class="kpi"><div class="n bl">27</div><div class="l">Produits &middot; une centaine d'actions-clés</div></div>
+      <div class="kpi"><div class="n bl">27</div><div class="l">Produits attendus, chacun avec ses actions-clés</div></div>
       <div class="kpi"><div class="n rg">6</div><div class="l">Défis sectoriels à relever</div></div>
     </div>
 
@@ -391,7 +391,7 @@ var DATA={
       {n:"206,6",c:"or",l:"Mds FCFA, amélioration de la qualité de l'offre"},
       {n:"9",c:"or",l:"Produits dédiés à la qualité et aux curricula"},
       {n:"143",c:"or",l:"Mds FCFA pour la mise à niveau des plateaux techniques"},
-      {n:"4",c:"or",l:"Pays de référence ciblés pour les partenariats"}
+      {n:"15,7",c:"or",l:"Mds FCFA pour moderniser la formation des formateurs"}
     ],
     chart:{type:'bar',title:"Coût des produits de l'Effet 3 (Mds FCFA)",
       labels:["Plateaux techn.","Méth. pédago.","Curricula","Form. formateurs","Alternance","Partenariats int.","Assur. qualité","Adéquation"],
@@ -416,10 +416,10 @@ var DATA={
     budget:1957470,
     budgetLabel:"Volet accès & offre · produits 2.1 à 2.5",
     kpis:[
-      {n:"2 634",c:"ve",l:"Mds FCFA, Effet 2 (accès), 90 % du budget total"},
+      {n:"2 634",c:"ve",l:"Mds FCFA, Effet 2 (accès), près de 90 % du budget"},
       {n:"1 024",c:"ve",l:"Mds FCFA, construction de nouvelles infrastructures"},
       {n:"90 %",c:"ve",l:"Part actuelle du privé dans l'offre d'ETFP"},
-      {n:"4",c:"ve",l:"Secteurs porteurs visés pour les nouvelles filières"}
+      {n:"430,0",c:"ve",l:"Mds FCFA pour les conditions d'entrée et de parcours"}
     ],
     chart:{type:'bar',title:"Produits d'accès & d'offre (Mds FCFA)",
       labels:["Construction","Réhabilitation","Cond. entrée/parcours","Appui offre privée","Offre étendue"],
@@ -507,7 +507,7 @@ function buildScreen(key){
   h+='</div>';
   // chart
   h+='<p class="section-label">'+d.budgetLabel+'</p>';
-  h+='<div class="card"><div class="chart-box'+(d.chart.type==='bar'&&d.chart.labels.length>6?' tall':'')+'"><canvas id="chart-'+key+'"></canvas></div><p class="chart-cap">'+d.chart.title+'</p></div>';
+  h+='<div class="card"><div class="chart-box'+(d.chart.type==='bar'&&d.chart.labels.length>4?' tall':'')+'"><canvas id="chart-'+key+'"></canvas></div><p class="chart-cap">'+d.chart.title+'</p></div>';
   // produits
   h+='<p class="section-label">Produits &amp; actions-clés</p>';
   d.products.forEach(function(p,i){
@@ -584,8 +584,8 @@ function drawTabChart(key){
   }
   var shades=key==='et'?['#e8731b']:key==='fp'?['#15803d']:['#6a645a'];
   charts[key]=new Chart(ctx,{type:'bar',data:{labels:d.labels,
-    datasets:[{data:d.values,backgroundColor:c,borderRadius:5,barThickness:d.labels.length>6?16:26}]},
-    options:baseOpts('Mds FCFA',d.labels.length<=6,d.labels.length>6)});
+    datasets:[{data:d.values,backgroundColor:c,borderRadius:5,barThickness:d.labels.length>4?16:26}]},
+    options:baseOpts('Mds FCFA',d.labels.length<=4,d.labels.length>4)});
 }
 function baseOpts(axLabel,vertical,horizontal){
   var ink=themeInk(),line=themeLine();
