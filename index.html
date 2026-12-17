@@ -60,9 +60,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:va
 .head-in{max-width:760px;margin:0 auto;padding-block:10px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;align-items:center;gap:11px}
-.crest{width:34px;height:34px;flex:0 0 auto;border-radius:7px;overflow:hidden;display:grid;place-items:center;
-  background:linear-gradient(180deg,var(--orange) 0 34%,#fff 34% 66%,var(--vert) 66% 100%)}
-.crest span{font-family:var(--f-display);font-weight:700;font-size:15px;color:#1c1b18}
+.crest{flex:0 0 auto;width:72px;height:64px;border-radius:8px;background:#fff;display:grid;place-items:center;padding:3px;
+  border:1px solid var(--line)}
+.crest img{display:block;width:100%;height:100%;object-fit:contain}
+@media (max-width:420px){.crest{width:61px;height:54px}}
 .head-txt{min-width:0;flex:1}
 .head-txt h1{font-family:var(--f-display);font-size:15px;margin:0;line-height:1.15;font-weight:700;letter-spacing:.1px}
 .head-txt p{margin:1px 0 0;font-size:11px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -243,9 +244,9 @@ footer .v{display:block;margin-top:3px;opacity:.7;font-size:10px}
 <body>
 <header>
   <div class="head-in">
-    <div class="crest"><span>CI</span></div>
+    <div class="crest"><img src="img/logo-mdet-400.jpg" width="400" height="355" alt="République de Côte d'Ivoire, Ministre Délégué chargé de l'Enseignement Technique"></div>
     <div class="head-txt">
-      <h1>Politique ETFPA 2026&ndash;2035</h1>
+      <h1>Politique ETFPA <span style="white-space:nowrap">2026&ndash;2035</span></h1>
       <p id="head-sub">République de Côte d'Ivoire &middot; METFPA</p>
     </div>
     <button class="install-btn" id="installBtn" type="button" aria-haspopup="dialog">
