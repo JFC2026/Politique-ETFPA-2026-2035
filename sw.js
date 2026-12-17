@@ -1,6 +1,6 @@
 /* Service worker : Politique ETFPA 2026-2035 (STRATEGEO)
    Changer VERSION à chaque mise à jour du contenu pour déclencher le rafraîchissement. */
-const VERSION = 'etfpa-v1.1.4';
+const VERSION = 'etfpa-v1.1.5';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './favicon.svg',
   './vendor/chart.umd.js',
   './img/logo-mdet-400.jpg',
+  './docs/Politique_ETFPA_2026-2035_version_finale.pdf',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
